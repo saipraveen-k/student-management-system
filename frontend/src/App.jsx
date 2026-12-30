@@ -4,10 +4,12 @@ import Navbar from './components/Navbar';
 import StudentList from './components/StudentList';
 import AddStudent from './components/AddStudent';
 import EditStudent from './components/EditStudent';
-import { studentAPI } from './api';
+import Login from './components/Login';
+import { isSignedIn, studentAPI } from './api';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
+  const [signedIn, setSignedIn] = useState(isSignedIn);
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -109,8 +111,20 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetchStudents();
-  }, []);
+    const handleSignedOut = () => {
+      setSignedIn(false);
+      setStudents([]);
+      clearMessages();
+    };
+    window.addEventListener('signed-out', handleSignedOut);
+    return () => window.removeEventListener('signed-out', handleSignedOut);
+  }, [clearMessages]);
+
+  useEffect(() => {
+    if (signedIn) fetchStudents();
+  }, [signedIn, fetchStudents]);
+
+  if (!signedIn) return <Login onSignedIn={() => setSignedIn(true)} />;
 
   return (
     <Router>

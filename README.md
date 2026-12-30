@@ -196,7 +196,7 @@ student-management-system/
 ## � Installation & Setup
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js (v20.19 or higher)
 - MongoDB (v4.4 or higher)
 - npm or yarn
 - Modern web browser
@@ -206,7 +206,8 @@ student-management-system/
 # Backend Setup
 cd backend
 npm install
-cp .env.example .env
+cp .env.example .env    # then set JWT_SECRET
+LOGIN_USERNAME=office LOGIN_PASSWORD="choose a long password" npm run create-user
 npm start
 
 # Frontend Setup (new terminal)

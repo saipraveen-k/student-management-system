@@ -3,35 +3,11 @@ const mongoose = require('mongoose');
 // Database connection configuration
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/student_management', {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/student_management');
     
     console.log(`✅ Database Connected Successfully`);
     console.log(`📍 Database Name: student_management`);
     console.log(`🏢 MongoDB Server: ${conn.connection.host}:${conn.connection.port}`);
-    
-    // Wait a moment to ensure connection is fully established
-    setTimeout(() => {
-      const connectionStatus = mongoose.connection.readyState;
-      const statusText = connectionStatus === 1 ? 'Connected' : 'Disconnected';
-      console.log(`📊 Database Status: ${statusText}`);
-      
-      if (connectionStatus === 1) {
-        // List all collections
-        mongoose.connection.db.listCollections().toArray((err, collections) => {
-          if (err) {
-            console.log(`📚 Collections Found: Error listing collections`);
-          } else {
-            console.log(`📚 Collections Found: ${collections.length}`);
-            collections.forEach(collection => {
-              console.log(`   - ${collection.name}`);
-            });
-          }
-        });
-      }
-    }, 100); // Small delay to ensure connection is fully established
     
   } catch (error) {
     console.error('❌ Database Connection Error:', error.message);

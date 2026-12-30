@@ -2,13 +2,13 @@ const Student = require('../models/Student');
 
 // @desc    Create a new student
 // @route   POST /api/students
-// @access  Public
+// @access  Signed in
 const createStudent = async (req, res) => {
   try {
     const { studentId, name, email, phone, department, year, address } = req.body;
 
     // Check if student already exists
-    const existingStudent = await Student.findOne({ studentId });
+    const existingStudent = await Student.findOne({ studentId: String(studentId) });
     if (existingStudent) {
       return res.status(400).json({ message: 'Student with this ID already exists' });
     }
@@ -33,7 +33,7 @@ const createStudent = async (req, res) => {
 
 // @desc    Get all students
 // @route   GET /api/students
-// @access  Public
+// @access  Signed in
 const getAllStudents = async (req, res) => {
   try {
     const students = await Student.find().sort({ createdAt: -1 });
@@ -45,7 +45,7 @@ const getAllStudents = async (req, res) => {
 
 // @desc    Get single student by ID
 // @route   GET /api/students/:id
-// @access  Public
+// @access  Signed in
 const getStudentById = async (req, res) => {
   try {
     const student = await Student.findById(req.params.id);
@@ -60,7 +60,7 @@ const getStudentById = async (req, res) => {
 
 // @desc    Update student
 // @route   PUT /api/students/:id
-// @access  Public
+// @access  Signed in
 const updateStudent = async (req, res) => {
   try {
     const { studentId, name, email, phone, department, year, address } = req.body;
@@ -84,7 +84,7 @@ const updateStudent = async (req, res) => {
 
 // @desc    Delete student
 // @route   DELETE /api/students/:id
-// @access  Public
+// @access  Signed in
 const deleteStudent = async (req, res) => {
   try {
     const student = await Student.findByIdAndDelete(req.params.id);
@@ -99,10 +99,10 @@ const deleteStudent = async (req, res) => {
 
 // @desc    Search students by name or department
 // @route   GET /api/students/search/:query
-// @access  Public
+// @access  Signed in
 const searchStudents = async (req, res) => {
   try {
-    const query = req.params.query;
+    const query = req.params.query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const students = await Student.find({
       $or: [
         { name: { $regex: query, $options: 'i' } },

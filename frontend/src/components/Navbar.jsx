@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { signOut } from '../api';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const Navbar = () => {
@@ -63,6 +64,9 @@ const Navbar = () => {
                 <span className="nav-icon">👤</span>
                 <span className="nav-text">Add Student</span>
               </Link>
+            </li>
+            <li className="nav-item">
+              <button type="button" className="nav-link btn btn-link" onClick={signOut}>Sign out</button>
             </li>
             <li className="nav-item ms-2">
               <div className="nav-stats d-none d-lg-flex align-items-center">
