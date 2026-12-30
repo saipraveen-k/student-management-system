@@ -727,10 +727,9 @@ const EditStudent = ({ onUpdate, loading }) => {
         }
 
         .form-label {
-          color: #ffffff !important;
+          color: #2d3748 !important;
           font-weight: 700;
           font-size: 1.05em;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
         }
 
         .input-group-text {

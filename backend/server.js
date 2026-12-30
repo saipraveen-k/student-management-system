@@ -7,6 +7,8 @@ const connectDB = require('./config/db');
 // Load environment variables
 dotenv.config();
 
+const { requireLogin } = require('./middleware/auth');
+
 // Initialize express app
 const app = express();
 
@@ -14,12 +16,13 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Routes
-app.use('/api/students', require('./routes/studentRoutes'));
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/students', requireLogin, require('./routes/studentRoutes'));
 
 // Health check route
 app.get('/health', (req, res) => {
@@ -28,6 +31,7 @@ app.get('/health', (req, res) => {
 
 // Error handling middleware
 app.use((err, req, res, next) => {
+  if (err.status === 400) return res.status(400).json({ message: 'Invalid request' });
   console.error(err.stack);
   res.status(500).json({ message: 'Something went wrong!' });
 });
